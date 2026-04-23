@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pustak Bhandar | All Books - 50+ Indian Books</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        :root {
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #138808;
+            --navy: #000080;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --accent: #E74C3C;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        header {
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green));
+            color: var(--navy);
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .logo i {
+            color: var(--saffron);
+        }
+
+        .logo-text {
+            background: linear-gradient(45deg, var(--saffron), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--navy);
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 153, 51, 0.1);
+            border-color: var(--saffron);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--navy);
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--saffron);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+            border: 2px solid var(--saffron);
+        }
+
+        .dropdown-menu.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dropdown-item {
+            padding: 0.8rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 153, 51, 0.1);
+            color: var(--saffron);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--navy);
+            font-size: 2.5rem;
+        }
+
+        .book-count {
+            text-align: center;
+            color: var(--green);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.5rem;
+            border: 2px solid var(--saffron);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--saffron);
+        }
+
+        .filter-section {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid var(--saffron);
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--navy);
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--saffron);
+        }
+
+        .book-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid var(--saffron);
+        }
+
+        .book-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .book-author {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-category {
+            color: var(--green);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            background: rgba(19, 136, 8, 0.1);
+            border-radius: 15px;
+            align-self: flex-start;
+        }
+
+        .book-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .price::before {
+            content: '₹';
+            font-size: 1.1rem;
+        }
+
+        .original-price {
+            font-size: 0.9rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+        }
+
+        .discount {
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 0.8rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy);
+        }
+
+        .btn-secondary {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #0d6e07;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 40px;
+            height: 40px;
+            padding: 0 0.5rem;
+            border: 2px solid var(--saffron);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--navy);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn.active {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .page-btn:hover:not(.active) {
+            background: rgba(255, 153, 51, 0.1);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .items-per-page {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .items-per-page select {
+            padding: 0.5rem;
+            border: 2px solid var(--saffron);
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .flag-colors {
+            height: 5px;
+            background: linear-gradient(to right, var(--saffron) 33%, var(--white) 33%, var(--white) 66%, var(--green) 66%);
+        }
+
+        footer {
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green));
+            color: var(--navy);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--navy);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--saffron);
+            text-decoration: underline;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--green);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--saffron);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--navy);
+        }
+
+        .loading i {
+            font-size: 2rem;
+            color: var(--saffron);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            nav {
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <span class="logo-text">Pustak Bhandar</span>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="books.html" class="nav-link active"><i class="fas fa-book-open"></i> Books <span class="cart-count" id="total-books">50</span></a>
+                <a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></a>
+                <a href="orders.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Orders</a>
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleDropdown()">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="username">Guest</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> My Profile</a>
+                        <a href="orders.html" class="dropdown-item"><i class="fas fa-box"></i> My Orders</a>
+                        <a href="address.html" class="dropdown-item"><i class="fas fa-map-marker-alt"></i> Addresses</a>
+                        <a href="login.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Login/Register</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="flag-colors"></div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Indian Books Collection</h1>
+        <div class="book-count" id="bookCount">50+ Books Available</div>
+        
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search books by title, author or category..." onkeyup="searchBooks()">
+        </div>
+
+        <div class="filter-section" id="filterSection">
+            <button class="filter-btn active" onclick="filterBooks('all')">All Books (50)</button>
+            <button class="filter-btn" onclick="filterBooks('Indian Literature')">Literature</button>
+            <button class="filter-btn" onclick="filterBooks('Mythology')">Mythology</button>
+            <button class="filter-btn" onclick="filterBooks('History')">History</button>
+            <button class="filter-btn" onclick="filterBooks('Autobiography')">Autobiography</button>
+            <button class="filter-btn" onclick="filterBooks('Indian Fiction')">Fiction</button>
+            <button class="filter-btn" onclick="filterBooks('Politics')">Politics</button>
+        </div>
+
+        <div class="items-per-page">
+            <span>Show:</span>
+            <select id="itemsPerPage" onchange="changeItemsPerPage()">
+                <option value="8">8 per page</option>
+                <option value="12">12 per page</option>
+                <option value="16">16 per page</option>
+                <option value="20">20 per page</option>
+            </select>
+        </div>
+        
+        <div class="books-grid" id="booksGrid"></div>
+        
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3 style="color: var(--navy); margin-bottom: 1rem;">Pustak Bhandar</h3>
+            <p style="color: var(--navy); opacity: 0.9;">Your trusted destination for Indian books since 2024</p>
+            
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="books.html">Books</a>
+                <a href="cart.html">Cart</a>
+                <a href="orders.html">Orders</a>
+                <a href="profile.html">Profile</a>
+            </div>
+            
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--navy);">
+                <p style="color: var(--navy); opacity: 0.8;">
+                    <i class="fas fa-envelope"></i> support@pustakbhandar.com | 
+                    <i class="fas fa-phone"></i> +91 98765 43210
+                </p>
+                <p style="color: var(--navy); opacity: 0.8; margin-top: 0.5rem; font-size: 0.9rem;">
+                    &copy; 2024 Pustak Bhandar. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Complete 50 Books Data
+        const books = [
+            // Indian Literature (1-10)
+            { id: 1, title: "The God of Small Things", author: "Arundhati Roy", price: 499, discount: 20, image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Literature", description: "Booker Prize-winning novel about family and forbidden love" },
+            { id: 2, title: "The White Tiger", author: "Aravind Adiga", price: 399, discount: 15, image: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Fiction", description: "Man Booker Prize winner about social inequality" },
+            { id: 3, title: "A Suitable Boy", author: "Vikram Seth", price: 899, discount: 25, image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Literature", description: "Epic novel about post-independence India" },
+            { id: 4, title: "The Palace of Illusions", author: "Chitra Banerjee Divakaruni", price: 449, discount: 10, image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "Mahabharata retold from Draupadi's perspective" },
+            { id: 5, title: "The Guide", author: "R.K. Narayan", price: 299, discount: 30, image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Classic", description: "Classic novel about a tourist guide's transformation" },
+            { id: 6, title: "Midnight's Children", author: "Salman Rushdie", price: 599, discount: 5, image: "https://images.unsplash.com/photo-1531346688376-ab6275c4725e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Literature", description: "Booker Prize winner about India's independence" },
+            { id: 7, title: "The Inheritance of Loss", author: "Kiran Desai", price: 549, discount: 35, image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Fiction", description: "Booker Prize-winning novel about globalization" },
+            { id: 8, title: "Train to Pakistan", author: "Khushwant Singh", price: 349, discount: 18, image: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Historical", description: "Novel about Partition of India" },
+            { id: 9, title: "The Glass Palace", author: "Amitav Ghosh", price: 649, discount: 22, image: "https://images.unsplash.com/photo-1497636577773-f1231844b336?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Historical Fiction", description: "Saga spanning Burma, India, and Malaya" },
+            { id: 10, title: "The Room on the Roof", author: "Ruskin Bond", price: 199, discount: 12, image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Young Adult", description: "Coming-of-age story set in Dehradun" },
+            
+            // Indian Authors - Contemporary (11-20)
+            { id: 11, title: "The Lowland", author: "Jhumpa Lahiri", price: 499, discount: 20, image: "https://images.unsplash.com/photo-1531901599638-a88c5bc9f03d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Fiction", description: "Pulitzer Prize-winning author's novel about brothers" },
+            { id: 12, title: "The Ministry of Utmost Happiness", author: "Arundhati Roy", price: 599, discount: 15, image: "https://images.unsplash.com/photo-1514894873809-b404d5e4c2d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Literature", description: "Novel about contemporary India" },
+            { id: 13, title: "The Book of Shiva", author: "Namita Gokhale", price: 299, discount: 25, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "Exploration of Lord Shiva's mythology" },
+            { id: 14, title: "The Zoya Factor", author: "Anuja Chauhan", price: 349, discount: 18, image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Romance", description: "Romantic comedy about cricket" },
+            { id: 15, title: "Shantaram", author: "Gregory David Roberts", price: 799, discount: 22, image: "https://images.unsplash.com/photo-1531306728370-e2ebd9d7bbcc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Adventure", description: "Epic novel set in Mumbai" },
+            { id: 16, title: "The Illicit Happiness of Other People", author: "Manu Joseph", price: 399, discount: 20, image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Fiction", description: "Dark comedy about family secrets" },
+            { id: 17, title: "The Last Jet-Engine Laugh", author: "Ruchir Joshi", price: 449, discount: 15, image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Science Fiction", description: "Indian sci-fi novel" },
+            { id: 18, title: "Em and the Big Hoom", author: "Jerry Pinto", price: 349, discount: 30, image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Memoir", description: "Novel about mental illness in Mumbai" },
+            { id: 19, title: "The Lives of Others", author: "Neel Mukherjee", price: 549, discount: 20, image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Fiction", description: "Booker-shortlisted family saga" },
+            { id: 20, title: "The Hungry Tide", author: "Amitav Ghosh", price: 499, discount: 25, image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Eco-fiction", description: "Novel set in the Sundarbans" },
+            
+            // Indian History & Politics (21-30)
+            { id: 21, title: "India After Gandhi", author: "Ramachandra Guha", price: 899, discount: 20, image: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "History", description: "History of modern India" },
+            { id: 22, title: "The Argumentative Indian", author: "Amartya Sen", price: 649, discount: 15, image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Politics", description: "Essays on Indian culture and history" },
+            { id: 23, title: "Discovery of India", author: "Jawaharlal Nehru", price: 699, discount: 18, image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "History", description: "Nehru's vision of Indian history" },
+            { id: 24, title: "The Great Indian Novel", author: "Shashi Tharoor", price: 499, discount: 22, image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Political Satire", description: "Mahabharata retold as modern Indian politics" },
+            { id: 25, title: "An Era of Darkness", author: "Shashi Tharoor", price: 399, discount: 10, image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "History", description: "British colonialism in India" },
+            { id: 26, title: "The Last Mughal", author: "William Dalrymple", price: 749, discount: 5, image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "History", description: "Fall of Mughal empire" },
+            { id: 27, title: "The Wonder That Was India", author: "A.L. Basham", price: 999, discount: 15, image: "https://images.unsplash.com/photo-1531901599638-a88c5bc9f03d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "History", description: "Classic work on ancient India" },
+            { id: 28, title: "Pakistan or The Partition of India", author: "B.R. Ambedkar", price: 299, discount: 20, image: "https://images.unsplash.com/photo-1514894873809-b404d5e4c2d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Politics", description: "Ambedkar's analysis of Partition" },
+            { id: 29, title: "The Men Who Ruled India", author: "Philip Mason", price: 649, discount: 18, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "History", description: "British administration in India" },
+            { id: 30, title: "India's Struggle for Independence", author: "Bipin Chandra", price: 599, discount: 12, image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "History", description: "Comprehensive history of independence movement" },
+            
+            // Indian Mythology & Spirituality (31-40)
+            { id: 31, title: "The Immortals of Meluha", author: "Amish Tripathi", price: 299, discount: 25, image: "https://images.unsplash.com/photo-1531306728370-e2ebd9d7bbcc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "First book in Shiva Trilogy" },
+            { id: 32, title: "The Secret of the Nagas", author: "Amish Tripathi", price: 299, discount: 25, image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "Second book in Shiva Trilogy" },
+            { id: 33, title: "The Oath of the Vayuputras", author: "Amish Tripathi", price: 299, discount: 25, image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "Third book in Shiva Trilogy" },
+            { id: 34, title: "Autobiography of a Yogi", author: "Paramahansa Yogananda", price: 399, discount: 20, image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Spirituality", description: "Spiritual classic" },
+            { id: 35, title: "The Mahabharata", author: "C. Rajagopalachari", price: 499, discount: 15, image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "Retelling of the great epic" },
+            { id: 36, title: "The Ramayana", author: "C. Rajagopalachari", price: 499, discount: 15, image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "Retelling of the epic poem" },
+            { id: 37, title: "Karna's Wife", author: "Kavita Kane", price: 349, discount: 18, image: "https://images.unsplash.com/photo-1531901599638-a88c5bc9f03d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "Mahabharata from Uruvi's perspective" },
+            { id: 38, title: "The Liberation of Sita", author: "Volga", price: 299, discount: 22, image: "https://images.unsplash.com/photo-1514894873809-b404d5e4c2d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "Feminist retelling of Ramayana" },
+            { id: 39, title: "The Krishna Key", author: "Ashwin Sanghi", price: 399, discount: 20, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythological Thriller", description: "Thriller based on Krishna's life" },
+            { id: 40, title: "The Rozabal Line", author: "Ashwin Sanghi", price: 399, discount: 15, image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Thriller", description: "Religious conspiracy thriller" },
+            
+            // Indian Business & Self-Help (41-50)
+            { id: 41, title: "Wings of Fire", author: "A.P.J. Abdul Kalam", price: 299, discount: 25, image: "https://images.unsplash.com/photo-1531306728370-e2ebd9d7bbcc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Autobiography", description: "Autobiography of India's Missile Man" },
+            { id: 42, title: "The Monk Who Sold His Ferrari", author: "Robin Sharma", price: 249, discount: 20, image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Self-Help", description: "Inspirational fable" },
+            { id: 43, title: "Stay Hungry Stay Foolish", author: "Rashmi Bansal", price: 199, discount: 15, image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Business", description: "Stories of IIM Ahmedabad entrepreneurs" },
+            { id: 44, title: "Connect the Dots", author: "Rashmi Bansal", price: 199, discount: 15, image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Business", description: "Stories of non-MBA entrepreneurs" },
+            { id: 45, title: "I Do What I Do", author: "Raghuram Rajan", price: 499, discount: 18, image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Economics", description: "Former RBI Governor's speeches" },
+            { id: 46, title: "The India Way", author: "S. Jaishankar", price: 599, discount: 22, image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Politics", description: "India's foreign policy strategy" },
+            { id: 47, title: "Why I Am a Hindu", author: "Shashi Tharoor", price: 399, discount: 20, image: "https://images.unsplash.com/photo-1531901599638-a88c5bc9f03d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Religion", description: "Understanding Hinduism" },
+            { id: 48, title: "The Idea of India", author: "Sunil Khilnani", price: 549, discount: 15, image: "https://images.unsplash.com/photo-1514894873809-b404d5e4c2d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Politics", description: "Political history of modern India" },
+            { id: 49, title: "India Unbound", author: "Gurcharan Das", price: 499, discount: 18, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Economics", description: "India's economic transformation" },
+            { id: 50, title: "Makers of Modern India", author: "Ramachandra Guha", price: 699, discount: 25, image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "History", description: "Profiles of nation builders" }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let currentPage = 1;
+        let booksPerPage = 8;
+        let filteredBooks = [...books];
+        let currentFilter = 'all';
+
+        function toggleDropdown() {
+            document.getElementById('user-dropdown').classList.toggle('active');
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        function updateUserInfo() {
+            const username = document.getElementById('username');
+            if (username) {
+                username.textContent = currentUser ? currentUser.name : 'Guest';
+            }
+        }
+
+        function addToCart(bookId) {
+            const book = books.find(b => b.id === bookId);
+            const discountedPrice = Math.round(book.price * (100 - book.discount) / 100);
+            
+            cart.push({
+                id: Date.now(),
+                bookId: book.id,
+                title: book.title,
+                price: discountedPrice,
+                image: book.image,
+                author: book.author
+            });
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification(`${book.title} added to cart!`);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function displayBooks() {
+            const booksGrid = document.getElementById('booksGrid');
+            const pagination = document.getElementById('pagination');
+            const bookCount = document.getElementById('bookCount');
+            
+            if (!booksGrid) return;
+            
+            const startIndex = (currentPage - 1) * booksPerPage;
+            const endIndex = startIndex + booksPerPage;
+            const pageBooks = filteredBooks.slice(startIndex, endIndex);
+            const totalPages = Math.ceil(filteredBooks.length / booksPerPage);
+            
+            // Update book count display
+            bookCount.textContent = `${filteredBooks.length} Books Available`;
+            
+            booksGrid.innerHTML = '';
+            
+            if (filteredBooks.length === 0) {
+                booksGrid.innerHTML = '<div style="text-align: center; padding: 3rem; color: #666; grid-column: 1/-1;"><i class="fas fa-search" style="font-size: 3rem; color: var(--saffron); margin-bottom: 1rem;"></i><h3>No books found</h3><p>Try adjusting your search or filter</p></div>';
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            pageBooks.forEach(book => {
+                const discountedPrice = Math.round(book.price * (100 - book.discount) / 100);
+                booksGrid.innerHTML += `
+                    <div class="book-card">
+                        <img src="${book.image}" alt="${book.title}" class="book-image">
+                        <div class="book-info">
+                            <h3 class="book-title">${book.title}</h3>
+                            <p class="book-author">By ${book.author}</p>
+                            <span class="book-category">${book.category}</span>
+                            <div class="book-price">
+                                <div>
+                                    <span class="price">${discountedPrice}</span>
+                                    <span class="original-price">₹${book.price}</span>
+                                </div>
+                                <span class="discount">${book.discount}% OFF</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="btn btn-primary" onclick="addToCart(${book.id})">
+                                    <i class="fas fa-cart-plus"></i> Add
+                                </button>
+                                <a href="book-details.html?id=${book.id}" class="btn btn-secondary">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Generate pagination
+            let paginationHTML = '';
+            
+            // Previous button
+            paginationHTML += `
+                <button class="page-btn" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+            
+            // Page numbers
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, startPage + 4);
+            startPage = Math.max(1, endPage - 4);
+            
+            for (let i = startPage; i <= endPage; i++) {
+                paginationHTML += `
+                    <button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">
+                        ${i}
+                    </button>
+                `;
+            }
+            
+            // Next button
+            paginationHTML += `
+                <button class="page-btn" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+            
+            pagination.innerHTML = paginationHTML;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredBooks.length / booksPerPage);
+            if (page < 1 || page > totalPages) return;
+            
+            currentPage = page;
+            displayBooks();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeItemsPerPage() {
+            booksPerPage = parseInt(document.getElementById('itemsPerPage').value);
+            currentPage = 1;
+            displayBooks();
+        }
+
+        function searchBooks() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (currentFilter === 'all') {
+                filteredBooks = books.filter(book => 
+                    book.title.toLowerCase().includes(searchTerm) ||
+                    book.author.toLowerCase().includes(searchTerm) ||
+                    book.category.toLowerCase().includes(searchTerm)
+                );
+            } else {
+                filteredBooks = books.filter(book => 
+                    book.category === currentFilter &&
+                    (book.title.toLowerCase().includes(searchTerm) ||
+                     book.author.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            currentPage = 1;
+            displayBooks();
+        }
+
+        function filterBooks(category) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (category === 'all') {
+                filteredBooks = [...books];
+            } else {
+                filteredBooks = books.filter(book => book.category === category);
+            }
+            
+            document.getElementById('searchInput').value = '';
+            currentPage = 1;
+            displayBooks();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            updateUserInfo();
+            displayBooks();
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.user-dropdown')) {
+                    document.getElementById('user-dropdown').classList.remove('active');
+                }
+            });
+
+            // Add animation styles
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

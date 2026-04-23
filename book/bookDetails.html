@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pustak Bhandar | Book Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        :root {
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #138808;
+            --navy: #000080;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --accent: #E74C3C;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        header {
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green));
+            color: var(--navy);
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .logo i {
+            color: var(--saffron);
+        }
+
+        .logo-text {
+            background: linear-gradient(45deg, var(--saffron), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--navy);
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 153, 51, 0.1);
+            border-color: var(--saffron);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--navy);
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--saffron);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+            border: 2px solid var(--saffron);
+        }
+
+        .dropdown-menu.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dropdown-item {
+            padding: 0.8rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 153, 51, 0.1);
+            color: var(--saffron);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .book-detail-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--saffron);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.8rem 1.5rem;
+            background: var(--navy);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--saffron);
+            transform: translateX(-5px);
+        }
+
+        .book-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+        }
+
+        .book-detail-image {
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid var(--saffron);
+        }
+
+        .book-detail-title {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .book-detail-author {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .book-detail-category {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(19, 136, 8, 0.1);
+            color: var(--green);
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .book-detail-description {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .book-detail-price {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .current-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .original-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .discount-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        .book-detail-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--saffron);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: var(--green);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #0d6e07;
+            transform: scale(1.02);
+        }
+
+        .flag-colors {
+            height: 5px;
+            background: linear-gradient(to right, var(--saffron) 33%, var(--white) 33%, var(--white) 66%, var(--green) 66%);
+        }
+
+        footer {
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green));
+            color: var(--navy);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--navy);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--green);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--saffron);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .book-detail-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .book-detail-container {
+                padding: 1.5rem;
+            }
+            
+            .book-detail-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <span class="logo-text">Pustak Bhandar</span>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="books.html" class="nav-link"><i class="fas fa-book-open"></i> Books</a>
+                <a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></a>
+                <a href="orders.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Orders</a>
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleDropdown()">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="username">Guest</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> My Profile</a>
+                        <a href="orders.html" class="dropdown-item"><i class="fas fa-box"></i> My Orders</a>
+                        <a href="address.html" class="dropdown-item"><i class="fas fa-map-marker-alt"></i> Addresses</a>
+                        <a href="login.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Login/Register</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="flag-colors"></div>
+    </header>
+
+    <div class="container">
+        <div class="book-detail-container" id="bookDetailContainer">
+            <a href="books.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Books</a>
+            <div id="bookContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3 style="color: var(--navy); margin-bottom: 1rem;">Pustak Bhandar</h3>
+            <p style="color: var(--navy); opacity: 0.9;">Your trusted destination for Indian books since 2024</p>
+            
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="books.html">Books</a>
+                <a href="cart.html">Cart</a>
+                <a href="orders.html">Orders</a>
+                <a href="profile.html">Profile</a>
+            </div>
+            
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--navy);">
+                <p style="color: var(--navy); opacity: 0.8;">
+                    <i class="fas fa-envelope"></i> support@pustakbhandar.com | 
+                    <i class="fas fa-phone"></i> +91 98765 43210
+                </p>
+                <p style="color: var(--navy); opacity: 0.8; margin-top: 0.5rem; font-size: 0.9rem;">
+                    &copy; 2024 Pustak Bhandar. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const books = [
+            { id: 1, title: "The God of Small Things", author: "Arundhati Roy", price: 499, discount: 20, image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Literature", description: "Booker Prize-winning novel about family and forbidden love in Kerala. Set in 1969, the story revolves around the lives of twins Estha and Rahel, their mother Ammu, and the tragic events that shape their lives." },
+            { id: 2, title: "The White Tiger", author: "Aravind Adiga", price: 399, discount: 15, image: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Fiction", description: "Man Booker Prize winner about social inequality in India. The novel provides a darkly humorous perspective of India's class struggle in a globalized world as told through a letter from a Bangalore entrepreneur." },
+            { id: 3, title: "A Suitable Boy", author: "Vikram Seth", price: 899, discount: 25, image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Literature", description: "Epic novel about post-independence India. Set in the 1950s, it follows the story of four families over 18 months as a mother searches for a suitable husband for her daughter." },
+            { id: 4, title: "The Palace of Illusions", author: "Chitra Banerjee Divakaruni", price: 449, discount: 10, image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "Mahabharata retold from Draupadi's perspective. This novel gives voice to one of the most complex and fascinating characters of the epic, exploring her life, loves, and the events that shaped the great war." },
+            { id: 5, title: "The Guide", author: "R.K. Narayan", price: 299, discount: 30, image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Classic", description: "Classic novel about a tourist guide's transformation. The story follows Raju, a tourist guide, who becomes a spiritual guide and reluctantly embraces the role of a holy man." },
+            { id: 6, title: "Midnight's Children", author: "Salman Rushdie", price: 599, discount: 5, image: "https://images.unsplash.com/photo-1531346688376-ab6275c4725e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Indian Literature", description: "Booker Prize winner about India's independence. The story of Saleem Sinai, born at the exact moment of India's independence, and his connection to the 1001 'midnight's children' all born during that hour." },
+            { id: 7, title: "Wings of Fire", author: "A.P.J. Abdul Kalam", price: 299, discount: 25, image: "https://images.unsplash.com/photo-1531306728370-e2ebd9d7bbcc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Autobiography", description: "Autobiography of India's Missile Man. Dr. Kalam's journey from a small town in Tamil Nadu to becoming the President of India and one of the most respected scientists in the country." },
+            { id: 8, title: "The Immortals of Meluha", author: "Amish Tripathi", price: 299, discount: 25, image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", category: "Mythology", description: "First book in Shiva Trilogy. The story of a Tibetan tribe leader who is invited to migrate to Meluha and becomes their savior, eventually being recognized as the Neelkanth, the savior of the land." }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+        function toggleDropdown() {
+            document.getElementById('user-dropdown').classList.toggle('active');
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        function updateUserInfo() {
+            const username = document.getElementById('username');
+            if (username) {
+                username.textContent = currentUser ? currentUser.name : 'Guest';
+            }
+        }
+
+        function getBookFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookId = parseInt(urlParams.get('id'));
+            return books.find(book => book.id === bookId);
+        }
+
+        function displayBookDetails() {
+            const book = getBookFromUrl();
+            const bookContent = document.getElementById('bookContent');
+            
+            if (!book) {
+                bookContent.innerHTML = '<div style="text-align: center; padding: 3rem;">Book not found</div>';
+                return;
+            }
+            
+            const discountedPrice = Math.round(book.price * (100 - book.discount) / 100);
+            
+            bookContent.innerHTML = `
+                <div class="book-detail-grid">
+                    <img src="${book.image}" alt="${book.title}" class="book-detail-image">
+                    <div>
+                        <h1 class="book-detail-title">${book.title}</h1>
+                        <p class="book-detail-author">By ${book.author}</p>
+                        <span class="book-detail-category">${book.category}</span>
+                        <p class="book-detail-description">${book.description}</p>
+                        <div class="book-detail-price">
+                            <span class="current-price">₹${discountedPrice}</span>
+                            <span class="original-price">₹${book.price}</span>
+                            <span class="discount-badge">${book.discount}% OFF</span>
+                        </div>
+                        <div class="book-detail-actions">
+                            <button class="btn btn-primary" onclick="addToCart(${book.id})">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                            <a href="checkout.html?book=${book.id}" class="btn btn-secondary">
+                                <i class="fas fa-bolt"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addToCart(bookId) {
+            const book = books.find(b => b.id === bookId);
+            const discountedPrice = Math.round(book.price * (100 - book.discount) / 100);
+            
+            cart.push({
+                id: Date.now(),
+                bookId: book.id,
+                title: book.title,
+                price: discountedPrice,
+                image: book.image,
+                author: book.author
+            });
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification(`${book.title} added to cart!`);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            updateUserInfo();
+            displayBookDetails();
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.user-dropdown')) {
+                    document.getElementById('user-dropdown').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

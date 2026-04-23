@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pustak Bhandar | Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        :root {
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #138808;
+            --navy: #000080;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --accent: #E74C3C;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        header {
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green));
+            color: var(--navy);
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .logo i {
+            color: var(--saffron);
+        }
+
+        .logo-text {
+            background: linear-gradient(45deg, var(--saffron), var(--green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--navy);
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 153, 51, 0.1);
+            border-color: var(--saffron);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--navy);
+        }
+
+        .payment-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .payment-methods {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--saffron);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--saffron);
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-option {
+            padding: 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .payment-option:hover {
+            border-color: var(--saffron);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.2);
+        }
+
+        .payment-option.active {
+            border-color: var(--saffron);
+            background: rgba(255, 153, 51, 0.1);
+        }
+
+        .payment-option i {
+            font-size: 2rem;
+            color: var(--saffron);
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-option span {
+            display: block;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .payment-form {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px dashed var(--saffron);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--saffron);
+            box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .order-summary {
+            background: rgba(255, 153, 51, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--green);
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 2px solid var(--saffron);
+        }
+
+        .btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: var(--green);
+            color: white;
+        }
+
+        .flag-colors {
+            height: 5px;
+            background: linear-gradient(to right, var(--saffron) 33%, var(--white) 33%, var(--white) 66%, var(--green) 66%);
+        }
+
+        footer {
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green));
+            color: var(--navy);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--navy);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--green);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--saffron);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .upi-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .upi-app {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upi-app:hover {
+            border-color: var(--saffron);
+            background: rgba(255, 153, 51, 0.1);
+        }
+
+        .upi-app img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .upi-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <span class="logo-text">Pustak Bhandar</span>
+            </div>
+            <nav>
+                <a href="home.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="book.html" class="nav-link"><i class="fas fa-book-open"></i> Books</a>
+                <a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></a>
+                <a href="orders.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Orders</a>
+            </nav>
+        </div>
+        <div class="flag-colors"></div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title"><i class="fas fa-credit-card"></i> Payment</h1>
+        
+        <div class="payment-container">
+            <div class="payment-methods">
+                <h2 class="section-title">Select Payment Method</h2>
+                
+                <div class="payment-options">
+                    <div class="payment-option active" onclick="selectPayment('card')">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Credit/Debit Card</span>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('upi')">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>UPI</span>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('netbanking')">
+                        <i class="fas fa-university"></i>
+                        <span>Net Banking</span>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('wallet')">
+                        <i class="fas fa-wallet"></i>
+                        <span>Wallet</span>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('cod')">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Cash on Delivery</span>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary" id="orderSummary"></div>
+
+                <!-- Card Payment Form -->
+                <div id="cardForm" class="payment-form">
+                    <div class="form-group">
+                        <label class="form-label">Card Number</label>
+                        <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="text" class="form-control" id="expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CVV</label>
+                            <input type="password" class="form-control" id="cvv" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Name on Card</label>
+                        <input type="text" class="form-control" id="cardName" placeholder="Enter name as on card">
+                    </div>
+                </div>
+
+                <!-- UPI Form -->
+                <div id="upiForm" class="payment-form" style="display: none;">
+                    <div class="upi-options">
+                        <div class="upi-app" onclick="setUpiApp('googlepay')">
+                            <i class="fab fa-google-pay" style="font-size: 2rem; color: #4285F4;"></i>
+                            <span>Google Pay</span>
+                        </div>
+                        <div class="upi-app" onclick="setUpiApp('phonepe')">
+                            <i class="fas fa-mobile-alt" style="font-size: 2rem; color: #5F259F;"></i>
+                            <span>PhonePe</span>
+                        </div>
+                        <div class="upi-app" onclick="setUpiApp('paytm')">
+                            <i class="fas fa-mobile-alt" style="font-size: 2rem; color: #00BAF2;"></i>
+                            <span>Paytm</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">UPI ID</label>
+                        <input type="text" class="form-control" id="upiId" placeholder="username@okhdfcbank">
+                    </div>
+                    <p style="text-align: center; color: #666; margin-top: 1rem;" id="qrText">Or scan QR code</p>
+                    <div style="text-align: center; margin: 1rem 0;">
+                        <div id="qrContainer" style="width: 250px; height: 250px; background: #f0f0f0; margin: 0 auto; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--saffron); border-radius: 10px; overflow: hidden;">
+                            <i id="qrPlaceholder" class="fas fa-qrcode" style="font-size: 4rem; color: var(--navy);"></i>
+                            <img id="phonepeQr" src="/static/images/phonepe_qr.jpeg" style="width: 100%; height: 100%; object-fit: contain; display: none;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Net Banking Form -->
+                <div id="netbankingForm" class="payment-form" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Select Bank</label>
+                        <select class="form-control" id="bank">
+                            <option value="">Choose your bank</option>
+                            <option value="sbi">State Bank of India</option>
+                            <option value="hdfc">HDFC Bank</option>
+                            <option value="icici">ICICI Bank</option>
+                            <option value="axis">Axis Bank</option>
+                            <option value="pnb">Punjab National Bank</option>
+                            <option value="bob">Bank of Baroda</option>
+                            <option value="canara">Canara Bank</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Wallet Form -->
+                <div id="walletForm" class="payment-form" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Select Wallet</label>
+                        <select class="form-control" id="wallet">
+                            <option value="">Choose wallet</option>
+                            <option value="paytm">Paytm Wallet</option>
+                            <option value="phonepe">PhonePe Wallet</option>
+                            <option value="amazonpay">Amazon Pay</option>
+                            <option value="mobikwik">MobiKwik</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- COD Form -->
+                <div id="codForm" class="payment-form" style="display: none;">
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-truck" style="font-size: 4rem; color: var(--green); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--navy); margin-bottom: 1rem;">Cash on Delivery</h3>
+                        <p style="color: #666;">Pay when you receive your order</p>
+                        <p style="color: var(--accent); margin-top: 1rem;">Additional ₹50 COD charges apply</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="processPayment()" style="margin-top: 2rem;">
+                    <i class="fas fa-lock"></i> Pay Securely
+                </button>
+                
+                <a href="checkout.html" class="btn btn-secondary" style="margin-top: 1rem;">
+                    <i class="fas fa-arrow-left"></i> Back to Checkout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3 style="color: var(--navy); margin-bottom: 1rem;">Pustak Bhandar</h3>
+            <p style="color: var(--navy); opacity: 0.9;">Your trusted destination for Indian books since 2024</p>
+            
+            <div class="footer-links">
+                <a href="home.html">Home</a>
+                <a href="book.html">Books</a>
+                <a href="cart.html">Cart</a>
+                <a href="orders.html">Orders</a>
+                <a href="profile.html">Profile</a>
+            </div>
+            
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--navy);">
+                <p style="color: var(--navy); opacity: 0.8;">
+                    <i class="fas fa-envelope"></i> support@pustakbhandar.com | 
+                    <i class="fas fa-phone"></i> +91 98765 43210
+                </p>
+                <p style="color: var(--navy); opacity: 0.8; margin-top: 0.5rem; font-size: 0.9rem;">
+                    &copy; 2024 Pustak Bhandar. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentPaymentMethod = 'card';
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentOrder = JSON.parse(localStorage.getItem('currentOrder')) || null;
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        function selectPayment(method) {
+            currentPaymentMethod = method;
+            
+            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+            event.target.closest('.payment-option').classList.add('active');
+            
+            document.getElementById('cardForm').style.display = 'none';
+            document.getElementById('upiForm').style.display = 'none';
+            document.getElementById('netbankingForm').style.display = 'none';
+            document.getElementById('walletForm').style.display = 'none';
+            document.getElementById('codForm').style.display = 'none';
+            
+            document.getElementById(method + 'Form').style.display = 'block';
+        }
+
+        function setUpiApp(app) {
+            document.querySelectorAll('.upi-app').forEach(opt => opt.style.background = 'white');
+            const selectedApp = event.target.closest('.upi-app');
+            selectedApp.style.background = 'rgba(255, 153, 51, 0.1)';
+            
+            const qrPlaceholder = document.getElementById('qrPlaceholder');
+            const phonepeQr = document.getElementById('phonepeQr');
+            const qrText = document.getElementById('qrText');
+            
+            if (app === 'phonepe') {
+                qrPlaceholder.style.display = 'none';
+                phonepeQr.style.display = 'block';
+                qrText.innerHTML = '<strong>Scan with PhonePe App to Pay</strong>';
+            } else {
+                qrPlaceholder.style.display = 'block';
+                phonepeQr.style.display = 'none';
+                qrText.textContent = 'Or scan QR code';
+            }
+        }
+
+        function displayOrderSummary() {
+            const summary = document.getElementById('orderSummary');
+            if (!currentOrder && cart.length > 0) {
+                const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+                const shipping = 50;
+                const total = subtotal + shipping;
+                
+                summary.innerHTML = `
+                    <div class="summary-row">
+                        <span>Items (${cart.length})</span>
+                        <span>₹${subtotal}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>₹${shipping}</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total Amount</span>
+                        <span>₹${total}</span>
+                    </div>
+                `;
+            } else if (currentOrder) {
+                summary.innerHTML = `
+                    <div class="summary-row">
+                        <span>Items (${currentOrder.items.length})</span>
+                        <span>₹${currentOrder.subtotal}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>₹${currentOrder.shipping}</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total Amount</span>
+                        <span>₹${currentOrder.total}</span>
+                    </div>
+                `;
+            }
+        }
+
+        async function processPayment() {
+            console.log('Starting payment process...');
+            if (!currentUser) {
+                console.error('No currentUser found in localStorage');
+                showNotification('User session expired. Please login again.', true);
+                setTimeout(() => window.location.href = 'login.html', 2000);
+                return;
+            }
+
+            if (!currentOrder) {
+                console.error('No currentOrder found in localStorage');
+                // Fallback: try to reconstruct order from cart if available
+                if (cart.length > 0) {
+                   console.log('Reconstructing order from cart...');
+                } else {
+                   showNotification('Your cart is empty. Cannot process payment.', true);
+                   return;
+                }
+            }
+
+            showNotification('Processing payment...');
+            
+            // Map items for backend
+            const orderItems = cart.map(item => ({
+                book_id: item.bookId,
+                quantity: 1,
+                price: item.price
+            }));
+
+            const orderData = {
+                user_id: currentUser.id,
+                total_amount: currentOrder ? currentOrder.total : cart.reduce((s, i) => s + i.price, 0) + 50,
+                shipping_address: currentOrder ? `${currentOrder.customer.address}, ${currentOrder.customer.city}, ${currentOrder.customer.state} - ${currentOrder.customer.pincode}` : "Default Address",
+                items: orderItems
+            };
+
+            console.log('Sending order data to API:', orderData);
+
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(orderData)
+                });
+
+                const data = await response.json();
+                console.log('API Response:', data);
+
+                if (response.ok) {
+                    showNotification('Payment successful! Redirecting to receipt...', false);
+                    
+                    // Clear cart and current order
+                    localStorage.removeItem('cart');
+                    localStorage.removeItem('currentOrder');
+                    
+                    setTimeout(() => {
+                        console.log('Redirecting to:', 'receipt.html?order=' + data.order_id);
+                        window.location.href = 'receipt.html?order=' + data.order_id;
+                    }, 1500);
+                } else {
+                    console.error('API Error:', data.detail);
+                    showNotification(data.detail || 'Failed to save order', true);
+                }
+            } catch (error) {
+                console.error('Fetch Error:', error);
+                showNotification('An error occurred during payment processing. Check console for details.', true);
+            }
+        }
+
+        function showNotification(message, isError = false) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.background = isError ? '#E74C3C' : '#138808';
+            notification.innerHTML = `<i class="fas fa-${isError ? 'exclamation-circle' : 'check-circle'}"></i> ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            displayOrderSummary();
+        });
+    </script>
+</body>
+</html>

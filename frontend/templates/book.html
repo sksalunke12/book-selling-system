@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pustak Bhandar | All Books - 50+ Indian Books</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        :root {
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #138808;
+            --navy: #000080;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --accent: #E74C3C;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        header {
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green));
+            color: var(--navy);
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .logo i {
+            color: var(--saffron);
+        }
+
+        .logo-text {
+            background: linear-gradient(45deg, var(--saffron), var(--green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--navy);
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 153, 51, 0.1);
+            border-color: var(--saffron);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--navy);
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--saffron);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+            border: 2px solid var(--saffron);
+        }
+
+        .dropdown-menu.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dropdown-item {
+            padding: 0.8rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 153, 51, 0.1);
+            color: var(--saffron);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--navy);
+            font-size: 2.5rem;
+        }
+
+        .book-count {
+            text-align: center;
+            color: var(--green);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.5rem;
+            border: 2px solid var(--saffron);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--saffron);
+        }
+
+        .filter-section {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid var(--saffron);
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--navy);
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--saffron);
+        }
+
+        .book-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid var(--saffron);
+        }
+
+        .book-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .book-author {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-category {
+            color: var(--green);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            background: rgba(19, 136, 8, 0.1);
+            border-radius: 15px;
+            align-self: flex-start;
+        }
+
+        .book-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .price::before {
+            content: '₹';
+            font-size: 1.1rem;
+        }
+
+        .original-price {
+            font-size: 0.9rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+        }
+
+        .discount {
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 0.8rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy);
+        }
+
+        .btn-secondary {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #0d6e07;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 40px;
+            height: 40px;
+            padding: 0 0.5rem;
+            border: 2px solid var(--saffron);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--navy);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn.active {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .page-btn:hover:not(.active) {
+            background: rgba(255, 153, 51, 0.1);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .items-per-page {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .items-per-page select {
+            padding: 0.5rem;
+            border: 2px solid var(--saffron);
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .flag-colors {
+            height: 5px;
+            background: linear-gradient(to right, var(--saffron) 33%, var(--white) 33%, var(--white) 66%, var(--green) 66%);
+        }
+
+        footer {
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green));
+            color: var(--navy);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--navy);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--saffron);
+            text-decoration: underline;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--green);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--saffron);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--navy);
+        }
+
+        .loading i {
+            font-size: 2rem;
+            color: var(--saffron);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            nav {
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <span class="logo-text">Pustak Bhandar</span>
+            </div>
+            <nav>
+                <a href="home.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="book.html" class="nav-link active"><i class="fas fa-book-open"></i> Books <span class="cart-count" id="total-books">12</span></a>
+                <a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></a>
+                <a href="orders.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Orders</a>
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleDropdown()">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="username">Guest</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> My Profile</a>
+                        <a href="orders.html" class="dropdown-item"><i class="fas fa-box"></i> My Orders</a>
+                        <a href="address.html" class="dropdown-item"><i class="fas fa-map-marker-alt"></i> Addresses</a>
+                        <a href="login.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Login/Register</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="flag-colors"></div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Indian Books Collection</h1>
+        <div class="book-count" id="bookCount">12 Books Available</div>
+        
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search books by title, author or category..." onkeyup="searchBooks()">
+        </div>
+
+        <div class="filter-section" id="filterSection">
+            <button class="filter-btn active" onclick="filterBooks('all')">All Books (12)</button>
+            <button class="filter-btn" onclick="filterBooks('Marathi Literature')">Marathi Literature</button>
+            <button class="filter-btn" onclick="filterBooks('MPSC Preparation')">MPSC Preparation</button>
+            <button class="filter-btn" onclick="filterBooks('UPSC Preparation')">UPSC Preparation</button>
+            <button class="filter-btn" onclick="filterBooks('Indian Literature')">Indian Literature</button>
+            <button class="filter-btn" onclick="filterBooks('Mythology')">Mythology</button>
+            <button class="filter-btn" onclick="filterBooks('Autobiography')">Autobiography</button>
+            <button class="filter-btn" onclick="filterBooks('Indian Fiction')">Indian Fiction</button>
+        </div>
+
+        <div class="items-per-page">
+            <span>Show:</span>
+            <select id="itemsPerPage" onchange="changeItemsPerPage()">
+                <option value="8">8 per page</option>
+                <option value="12">12 per page</option>
+                <option value="16">16 per page</option>
+                <option value="20">20 per page</option>
+            </select>
+        </div>
+        
+        <div class="books-grid" id="booksGrid"></div>
+        
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3 style="color: var(--navy); margin-bottom: 1rem;">Pustak Bhandar</h3>
+            <p style="color: var(--navy); opacity: 0.9;">Your trusted destination for Indian books since 2024</p>
+            
+            <div class="footer-links">
+                <a href="home.html">Home</a>
+                <a href="book.html">Books</a>
+                <a href="cart.html">Cart</a>
+                <a href="orders.html">Orders</a>
+                <a href="profile.html">Profile</a>
+            </div>
+            
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--navy);">
+                <p style="color: var(--navy); opacity: 0.8;">
+                    <i class="fas fa-envelope"></i> support@pustakbhandar.com | 
+                    <i class="fas fa-phone"></i> +91 98765 43210
+                </p>
+                <p style="color: var(--navy); opacity: 0.8; margin-top: 0.5rem; font-size: 0.9rem;">
+                    &copy; 2024 Pustak Bhandar. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let books = [];
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let currentPage = 1;
+        let booksPerPage = 8;
+        let filteredBooks = [];
+        let currentFilter = 'all';
+        const DEFAULT_BOOK_IMAGE = 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80';
+
+        async function fetchBooks() {
+            try {
+                const response = await fetch('/api/books');
+                if (response.ok) {
+                    books = await response.json();
+                    filteredBooks = [...books];
+                    updateTotals();
+                    displayBooks();
+                } else {
+                    console.error('Failed to load books from server');
+                }
+            } catch (error) {
+                console.error('Error fetching books:', error);
+            }
+        }
+
+        function toggleDropdown() {
+            document.getElementById('user-dropdown').classList.toggle('active');
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        function updateTotals() {
+            document.getElementById('total-books').textContent = books.length;
+            const allBtn = document.querySelector(".filter-btn[onclick=\"filterBooks('all')\"]");
+            if (allBtn) allBtn.textContent = `All Books (${books.length})`;
+        }
+
+        function updateUserInfo() {
+            const username = document.getElementById('username');
+            if (username) {
+                username.textContent = currentUser ? currentUser.name : 'Guest';
+            }
+        }
+
+        function addToCart(bookId) {
+            const book = books.find(b => b.id === bookId);
+            const discountedPrice = Math.round(book.price * (100 - book.discount) / 100);
+            
+            cart.push({
+                id: Date.now(),
+                bookId: book.id,
+                title: book.title,
+                price: discountedPrice,
+                image: book.image,
+                author: book.author
+            });
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification(`${book.title} added to cart!`);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function displayBooks() {
+            const booksGrid = document.getElementById('booksGrid');
+            const pagination = document.getElementById('pagination');
+            const bookCount = document.getElementById('bookCount');
+            
+            if (!booksGrid) return;
+            
+            const startIndex = (currentPage - 1) * booksPerPage;
+            const endIndex = startIndex + booksPerPage;
+            const pageBooks = filteredBooks.slice(startIndex, endIndex);
+            const totalPages = Math.ceil(filteredBooks.length / booksPerPage);
+            
+            // Update book count display
+            bookCount.textContent = `${filteredBooks.length} Books Available`;
+            
+            booksGrid.innerHTML = '';
+            
+            if (filteredBooks.length === 0) {
+                booksGrid.innerHTML = '<div style="text-align: center; padding: 3rem; color: #666; grid-column: 1/-1;"><i class="fas fa-search" style="font-size: 3rem; color: var(--saffron); margin-bottom: 1rem;"></i><h3>No books found</h3><p>Try adjusting your search or filter</p></div>';
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            pageBooks.forEach(book => {
+                const discountedPrice = Math.round(book.price * (100 - book.discount) / 100);
+                booksGrid.innerHTML += `
+                    <div class="book-card">
+                        <img src="${book.image || DEFAULT_BOOK_IMAGE}" 
+                             alt="${book.title}" 
+                             class="book-image"
+                             onerror="this.src='${DEFAULT_BOOK_IMAGE}'">
+                        <div class="book-info">
+                            <h3 class="book-title">${book.title}</h3>
+                            <p class="book-author">By ${book.author}</p>
+                            <span class="book-category">${book.category}</span>
+                            <div class="book-price">
+                                <div>
+                                    <span class="price">${discountedPrice}</span>
+                                    <span class="original-price">₹${book.price}</span>
+                                </div>
+                                <span class="discount">${book.discount}% OFF</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="btn btn-primary" onclick="addToCart(${book.id})">
+                                    <i class="fas fa-cart-plus"></i> Add
+                                </button>
+                                <a href="bookDetails.html?id=${book.id}" class="btn btn-secondary">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Generate pagination
+            let paginationHTML = '';
+            
+            // Previous button
+            paginationHTML += `
+                <button class="page-btn" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+            
+            // Page numbers
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, startPage + 4);
+            startPage = Math.max(1, endPage - 4);
+            
+            for (let i = startPage; i <= endPage; i++) {
+                paginationHTML += `
+                    <button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">
+                        ${i}
+                    </button>
+                `;
+            }
+            
+            // Next button
+            paginationHTML += `
+                <button class="page-btn" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+            
+            pagination.innerHTML = paginationHTML;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredBooks.length / booksPerPage);
+            if (page < 1 || page > totalPages) return;
+            
+            currentPage = page;
+            displayBooks();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeItemsPerPage() {
+            booksPerPage = parseInt(document.getElementById('itemsPerPage').value);
+            currentPage = 1;
+            displayBooks();
+        }
+
+        function searchBooks() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (currentFilter === 'all') {
+                filteredBooks = books.filter(book => 
+                    book.title.toLowerCase().includes(searchTerm) ||
+                    book.author.toLowerCase().includes(searchTerm) ||
+                    book.category.toLowerCase().includes(searchTerm)
+                );
+            } else {
+                filteredBooks = books.filter(book => 
+                    book.category === currentFilter &&
+                    (book.title.toLowerCase().includes(searchTerm) ||
+                     book.author.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            currentPage = 1;
+            displayBooks();
+        }
+
+        function filterBooks(category) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (category === 'all') {
+                filteredBooks = [...books];
+            } else {
+                filteredBooks = books.filter(book => book.category === category);
+            }
+            
+            document.getElementById('searchInput').value = '';
+            currentPage = 1;
+            displayBooks();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            updateUserInfo();
+            fetchBooks();
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.user-dropdown')) {
+                    document.getElementById('user-dropdown').classList.remove('active');
+                }
+            });
+
+            // Add animation styles
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
